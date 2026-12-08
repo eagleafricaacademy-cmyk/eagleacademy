@@ -18,10 +18,7 @@ export function SiteTop() {
         </symbol>
       </defs>
     </svg>
-    <div className="notice" id="notice">
-      <b>Preview build.</b>
-      {" "}Forms show their confirmation screens but are not yet connected to the admissions inbox.
-    </div>
+    
     <SiteHeader className="site-head" id="siteHead">
       <div className="util">
         <div className="wrap util-in">
