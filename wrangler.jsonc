@@ -1,0 +1,5 @@
+{
+  "name": "cashiar-store",
+  "compatibility_date": "2026-10-01",
+  "main": "@tanstack/react-start/server-entry"
+}
