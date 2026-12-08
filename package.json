@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "vite build",
-    "build": "vite build",
+    "build": "vite build --mode worker",
     "build:worker": "vite build --mode worker",
+    "check": "vite build --mode worker",
     "preview": "vite preview",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
