@@ -1,8 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { skipLoginIfSignedIn } from '#/lib/session'
 import { LoginForm } from '#/components/forms'
 import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/staff-login')({
+  beforeLoad: () => skipLoginIfSignedIn('staff'),
   head: () => ({ meta: [{ title: "Staff login · EAGLE Academy" }] }),
   component: StaffLoginPage,
 })
@@ -14,7 +16,7 @@ function StaffLoginPage() {
         <div className="wrap">
           <div className="head"><h1>Staff login</h1><p className="lede">For EAGLE faculty, facilitators and the programme team.</p></div>
           <div className="login-grid">
-            <LoginForm to="/staff-portal" className="login-card" id="staffLoginForm" noValidate>
+            <LoginForm role="staff" className="login-card" id="staffLoginForm" noValidate>
               <div className="field">
                 <label htmlFor="staffEmail">Email</label>
                 <input id="staffEmail" type="email" autoComplete="username" required />
@@ -27,9 +29,8 @@ function StaffLoginPage() {
               </div>
               <div><button className="btn" type="submit">Sign in</button></div>
               <p className="login-note">
-                Sign-in opens with cohort one. Until then, this preview shows what the staff portal will contain. Nothing you type here is stored or sent.
+                Accounts are set up by the EAGLE programme team. If you need access or have forgotten your password, contact admissions.
               </p>
-              <p className="switch"><Link to="/staff-portal" className="link">Preview the staff portal</Link></p>
             </LoginForm>
             <aside className="login-side">
               <h3>Inside the staff portal</h3>

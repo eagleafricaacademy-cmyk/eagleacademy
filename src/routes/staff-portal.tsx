@@ -1,13 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { SignOutLink } from '#/components/forms'
+import { requireRole } from '#/lib/session'
 import { Portal, PortalPanel, PortalTab } from '#/components/portal'
 import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/staff-portal')({
+  beforeLoad: () => requireRole('staff'),
   head: () => ({ meta: [{ title: "Staff portal · EAGLE Academy" }] }),
   component: StaffPortalPage,
 })
 
 function StaffPortalPage() {
+  const { user } = Route.useRouteContext()
   return (
     <section data-page="staff-portal">
       <div className="section">
@@ -21,7 +25,7 @@ function StaffPortalPage() {
           </div>
           <Portal initial="st-res" className="portal">
             <div className="p-side" role="tablist" aria-label="Staff portal sections">
-              <div className="p-who">Preview account<br /><b>EAGLE faculty</b></div>
+              <div className="p-who">Signed in as<br /><b>{user.name}</b></div>
               {" "}
               <PortalTab panel="st-res">Teaching resources</PortalTab>
               {" "}
@@ -31,7 +35,7 @@ function StaffPortalPage() {
               {" "}
               <PortalTab panel="st-notices">Notices</PortalTab>
               {" "}
-              <Link to="/staff-login" className="signout link" style={{ padding: "10px 12px" }}>Sign out</Link>
+              <SignOutLink role="staff" className="signout link" style={{ padding: "10px 12px" }}>Sign out</SignOutLink>
             </div>
             <div>
               <PortalPanel className="p-panel" id="st-res">

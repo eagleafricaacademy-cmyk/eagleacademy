@@ -1,8 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { skipLoginIfSignedIn } from '#/lib/session'
 import { LoginForm } from '#/components/forms'
 import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/eagle-login')({
+  beforeLoad: () => skipLoginIfSignedIn('eagle'),
   head: () => ({ meta: [{ title: "EAGLE login · EAGLE Academy" }] }),
   component: EagleLoginPage,
 })
@@ -17,7 +19,7 @@ function EagleLoginPage() {
             <p className="lede">For founders and executives taking part in the EAGLE Africa Track.</p>
           </div>
           <div className="login-grid">
-            <LoginForm to="/eagle-portal" className="login-card" id="eagleLoginForm" noValidate>
+            <LoginForm role="eagle" className="login-card" id="eagleLoginForm" noValidate>
               <div className="field">
                 <label htmlFor="eagleEmail">Email</label>
                 <input id="eagleEmail" type="email" autoComplete="username" required />
@@ -30,9 +32,8 @@ function EagleLoginPage() {
               </div>
               <div><button className="btn" type="submit">Sign in</button></div>
               <p className="login-note">
-                Sign-in opens with cohort one. Until then, this preview shows what the EAGLE portal will contain. Nothing you type here is stored or sent.
+                Accounts are set up by the EAGLE programme team. If you need access or have forgotten your password, contact admissions.
               </p>
-              <p className="switch"><Link to="/eagle-portal" className="link">Preview the EAGLE portal</Link></p>
             </LoginForm>
             <aside className="login-side">
               <h3>Inside the EAGLE portal</h3>

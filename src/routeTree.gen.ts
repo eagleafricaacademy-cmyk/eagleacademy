@@ -29,6 +29,7 @@ import { Route as ProgrammeFacultyRouteImport } from './routes/programme-faculty
 import { Route as ProspectusRouteImport } from './routes/prospectus'
 import { Route as StaffLoginRouteImport } from './routes/staff-login'
 import { Route as StaffPortalRouteImport } from './routes/staff-portal'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -130,6 +131,11 @@ const StaffPortalRoute = StaffPortalRouteImport.update({
   path: '/staff-portal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/prospectus': typeof ProspectusRoute
   '/staff-login': typeof StaffLoginRoute
   '/staff-portal': typeof StaffPortalRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/prospectus': typeof ProspectusRoute
   '/staff-login': typeof StaffLoginRoute
   '/staff-portal': typeof StaffPortalRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/prospectus': typeof ProspectusRoute
   '/staff-login': typeof StaffLoginRoute
   '/staff-portal': typeof StaffPortalRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/prospectus'
     | '/staff-login'
     | '/staff-portal'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/prospectus'
     | '/staff-login'
     | '/staff-portal'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -265,6 +276,7 @@ export interface FileRouteTypes {
     | '/prospectus'
     | '/staff-login'
     | '/staff-portal'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   ProspectusRoute: typeof ProspectusRoute
   StaffLoginRoute: typeof StaffLoginRoute
   StaffPortalRoute: typeof StaffPortalRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffPortalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -456,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProspectusRoute: ProspectusRoute,
   StaffLoginRoute: StaffLoginRoute,
   StaffPortalRoute: StaffPortalRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -7,9 +7,27 @@ behaviour are carried over one-to-one; each former `#page` is now its own route.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build in dist/
+cp .env.example .env   # then fill in DATABASE_URL and BETTER_AUTH_SECRET
+npm run db:migrate     # create the auth tables (only needed once per database)
+npm run dev            # http://localhost:3000
+npm run build          # production build in dist/
 ```
+
+## Staff and EAGLE logins
+
+Sign-in uses [Better Auth](https://www.better-auth.com) with email and password, stored in Postgres
+(Neon) through Drizzle. Every account has a role: `staff` (faculty and programme team) or `eagle`
+(programme participant). `/staff-portal` only admits staff and `/eagle-portal` only admits EAGLEs;
+anyone else is sent to the right login page.
+
+There is no public sign-up. Create accounts (or reset a password / change a role) with:
+
+```bash
+npm run create-user -- --role staff --email name@example.com --name "Full Name" --password "at-least-8-chars"
+npm run create-user -- --role eagle --email founder@example.com --name "Founder Name" --password "…"
+```
+
+After changing `src/db/schema.ts`, run `npm run db:generate` then `npm run db:migrate`.
 
 ## Layout
 
@@ -26,6 +44,10 @@ npm run build    # production build in dist/
 | `src/components/apply.tsx` | Six-step application form (draft kept in localStorage) |
 | `src/lib/validate.ts` | Shared form validation |
 | `src/lib/pages.ts` | Page list and nav groups |
+| `src/lib/auth.ts`, `src/lib/session.ts` | Better Auth setup and the portal guards (server) |
+| `src/lib/auth-client.ts`, `src/lib/roles.ts` | Browser sign-in client and the role list |
+| `src/db/` | Drizzle schema and Postgres connection; migrations live in `drizzle/` |
+| `scripts/create-user.ts` | Creates staff / EAGLE accounts |
 | `src/styles.css` | The original stylesheet, unchanged |
 | `public/` | Images (extracted from the inline base64 data) and `eagle-walk.mp4` |
 
@@ -38,4 +60,4 @@ npm run build    # production build in dist/
 Old links such as `/#programme` redirect to `/programme`; unknown paths go to the home page, as before.
 `/contact?topic=Advisory` preselects the enquiry topic (used by the "Enquire" links).
 
-As in the original preview build, forms validate and show their confirmation but send nothing.
+Apart from the logins, forms are still preview-only, as in the original: they validate and show their confirmation but send nothing.

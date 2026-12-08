@@ -1,13 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { SignOutLink } from '#/components/forms'
+import { requireRole } from '#/lib/session'
 import { Portal, PortalPanel, PortalTab } from '#/components/portal'
 import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/eagle-portal')({
+  beforeLoad: () => requireRole('eagle'),
   head: () => ({ meta: [{ title: "EAGLE portal · EAGLE Academy" }] }),
   component: EaglePortalPage,
 })
 
 function EaglePortalPage() {
+  const { user } = Route.useRouteContext()
   return (
     <section data-page="eagle-portal">
       <div className="section">
@@ -21,7 +25,7 @@ function EaglePortalPage() {
           </div>
           <Portal initial="eg-learn" className="portal">
             <div className="p-side" role="tablist" aria-label="EAGLE portal sections">
-              <div className="p-who">Preview account<br /><b>EAGLE participant</b></div>
+              <div className="p-who">Signed in as<br /><b>{user.name}</b></div>
               {" "}
               <PortalTab panel="eg-learn">Learning resources</PortalTab>
               {" "}
@@ -31,7 +35,7 @@ function EaglePortalPage() {
               {" "}
               <PortalTab panel="eg-prosp">Prospectus</PortalTab>
               {" "}
-              <Link to="/eagle-login" className="signout link" style={{ padding: "10px 12px" }}>Sign out</Link>
+              <SignOutLink role="eagle" className="signout link" style={{ padding: "10px 12px" }}>Sign out</SignOutLink>
             </div>
             <div>
               <PortalPanel className="p-panel" id="eg-learn">
