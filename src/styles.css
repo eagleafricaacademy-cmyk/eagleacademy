@@ -273,7 +273,7 @@ details.acc[open] summary .pm::before{content:"\2212"}
 .field{display:grid;gap:6px}
 .field label,.field legend{font-size:15px;font-weight:600}
 .field .hint{font-size:14px;color:var(--muted);font-weight:400}
-input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{width:100%;min-height:48px;padding:12px 14px;font:16px/1.4 var(--sans);color:var(--text);background:var(--white);border:1px solid #8E9A95;border-radius:0}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],select,textarea{width:100%;min-height:48px;padding:12px 14px;font:16px/1.4 var(--sans);color:var(--text);background:var(--white);border:1px solid #8E9A95;border-radius:0}
 textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#B3261E}
@@ -462,7 +462,7 @@ fieldset{border:0;margin:0;padding:0}
 .login-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
 @media (max-width:860px){.login-grid{grid-template-columns:1fr}}
 .login-card{border:1px solid var(--line);padding:clamp(24px,3vw,40px);display:grid;gap:18px;background:var(--white)}
-.login-note{font-size:14px;color:var(--muted);background:var(--paper);border-left:3px solid var(--ink);padding:12px 14px}
+.login-note{font-size:14px;color:var(--muted);background:var(--paper);padding:12px 14px}
 .login-side{display:grid;gap:14px;align-content:start}
 .login-side h3{margin-top:6px}
 .switch{font-size:15px}
