@@ -4,10 +4,10 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 
 import viteReact from '@vitejs/plugin-react'
 
-import { cloudflare } from '@cloudflare/vite-plugin'
-
-export default defineConfig(({ mode }) => {
+export default defineConfig(async ({ mode }) => {
   if (mode === 'worker') {
+    const { cloudflare } = await import('@cloudflare/vite-plugin')
+
     return {
       resolve: { tsconfigPaths: true },
       plugins: [
